@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRIA株式会社 | ECの未来を、共に創り上げる。</title>
+  <meta name="description" content="STRIA株式会社は、EC物販の実績と専門知識を活かし、事業者の成長を最大化するコンサルティングを提供します。" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%234f46e5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24' font-weight='bold' font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ===== CSS Reset & Base ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-indigo-50: #eef2ff;
+      --color-indigo-100: #e0e7ff;
+      --color-indigo-600: #4f46e5;
+      --color-indigo-700: #4338ca;
+      --color-indigo-800: #3730a3;
+      --color-indigo-900: #312e81;
+      --color-emerald-500: #10b981;
+      --color-emerald-600: #059669;
+      --color-emerald-50: #ecfdf5;
+      --color-emerald-900: #064e3b;
+      --color-slate-50: #f8fafc;
+      --color-slate-100: #f1f5f9;
+      --color-slate-200: #e2e8f0;
+      --color-slate-400: #94a3b8;
+      --color-slate-500: #64748b;
+      --color-slate-600: #475569;
+      --color-slate-700: #334155;
+      --color-slate-800: #1e293b;
+      --color-slate-900: #0f172a;
+      --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+      --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+      --shadow-indigo: 0 10px 30px -5px rgba(79,70,229,0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-slate-900);
+      background-color: var(--color-slate-50);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--color-indigo-100);
+      color: var(--color-indigo-900);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ===== Header ===== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.5rem 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .site-header.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      padding: 0.75rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      cursor: pointer;
+    }
+
+    .logo:hover .logo-icon {
+      transform: rotate(6deg);
+    }
+
+    .logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--color-indigo-600);
+      border-radius: 0.625rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-icon span {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      color: var(--color-slate-900);
+      transition: color 0.3s ease;
+    }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .desktop-nav a {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--color-slate-700);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-indigo-600);
+      transition: width 0.3s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--color-indigo-600);
+    }
+
+    .desktop-nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle {
+      display: none;
+      padding: 0.5rem;
+      color: var(--color-slate-900);
+    }
+
+    .mobile-menu-toggle i {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Mobile Nav Overlay */
+    .mobile-nav-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav-overlay.open {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-overlay a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-slate-900);
+      transition: color 0.3s ease;
+    }
+
+    .mobile-nav-overlay a:hover {
+      color: var(--color-indigo-600);
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--color-indigo-50) 0%, #fff 40%, var(--color-slate-100) 100%);
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .hero-bg-pattern svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Floating shapes */
+    .hero-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .hero-shape-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--color-indigo-600);
+      top: -100px;
+      right: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-shape-2 {
+      width: 200px;
+      height: 200px;
+      background: var(--color-emerald-500);
+      bottom: 10%;
+      right: 20%;
+      animation: float 6s ease-in-out infinite reverse;
+    }
+
+    .hero-shape-3 {
+      width: 120px;
+      height: 120px;
+      background: var(--color-indigo-600);
+      top: 30%;
+      right: 10%;
+      animation: float 10s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(3deg); }
+    }
+
+    .hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.375rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-indigo-700);
+      background: var(--color-indigo-50);
+      border: 1px solid var(--color-indigo-100);
+      border-radius: 9999px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--color-slate-900);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--color-indigo-600), var(--color-emerald-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-description {
+      font-size: 1.125rem;
+      color: var(--color-slate-600);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      background: var(--color-indigo-600);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-indigo);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-indigo-700);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -5px rgba(79,70,229,0.4);
+    }
+
+    .btn-primary i {
+      width: 20px;
+      height: 20px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #fff;
+      color: var(--color-slate-700);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border: 1px solid var(--color-slate-200);
+      border-radius: 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-slate-50);
+      border-color: var(--color-slate-300, #cbd5e1);
+    }
+
+    /* ===== About Section ===== */
+    .about {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+    }
+
+    .about-image {
+      aspect-ratio: 4 / 5;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-2xl);
+      background: var(--color-slate-200);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-image-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 12rem;
+      height: 12rem;
+      background: var(--color-emerald-500);
+      border-radius: 1.5rem;
+      z-index: -1;
+    }
+
+    .about-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-heading .line {
+      width: 3rem;
+      height: 2px;
+      background: var(--color-indigo-600);
+    }
+
+    .about-heading h2 {
+      font-size: 1.875rem;
+      font-weight: 700;
+    }
+
+    .about-subheading {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--color-slate-800);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text {
+      color: var(--color-slate-600);
+      line-height: 2;
+      margin-bottom: 2rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .about-feature {
+      padding: 1rem;
+      border-left: 4px solid;
+      background: var(--color-slate-50);
+    }
+
+    .about-feature.indigo {
+      border-color: var(--color-indigo-600);
+    }
+
+    .about-feature.emerald {
+      border-color: var(--color-emerald-500);
+    }
+
+    .about-feature .feature-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-feature.indigo .feature-title {
+      color: var(--color-indigo-900);
+    }
+
+    .about-feature.emerald .feature-title {
+      color: var(--color-emerald-900);
+    }
+
+    .about-feature .feature-desc {
+      font-size: 0.8125rem;
+      color: var(--color-slate-500);
+      line-height: 1.6;
+    }
+
+    /* ===== Service Section ===== */
+    .service {
+      padding: 7rem 0;
+      background: var(--color-slate-50);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-header .section-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-indigo-600);
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--color-slate-900);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header .divider {
+      width: 4rem;
+      height: 4px;
+      background: var(--color-indigo-600);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      border: 1px solid var(--color-slate-100);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-card:hover {
+      box-shadow: var(--shadow-xl);
+      transform: translateY(-4px);
+    }
+
+    .service-card-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      transition: all 0.4s ease;
+    }
+
+    .service-card-icon i {
+      width: 32px;
+      height: 32px;
+    }
+
+    .service-card-icon.indigo {
+      background: var(--color-indigo-50);
+      color: var(--color-indigo-600);
+    }
+
+    .service-card:hover .service-card-icon.indigo {
+      background: var(--color-indigo-600);
+      color: #fff;
+    }
+
+    .service-card-icon.emerald {
+      background: var(--color-emerald-50);
+      color: var(--color-emerald-600);
+    }
+
+    .service-card:hover .service-card-icon.emerald {
+      background: var(--color-emerald-600);
+      color: #fff;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--color-slate-600);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-slate-700);
+    }
+
+    .service-list li i {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .service-list.indigo li i {
+      color: var(--color-indigo-600);
+    }
+
+    .service-list.emerald li i {
+      color: var(--color-emerald-500);
+    }
+
+    /* ===== Company Section ===== */
+    .company {
+      padding: 7rem 0;
+      background: #fff;
+    }
+
+    .company h2 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .company-card {
+      max-width: 56rem;
+      margin: 0 auto;
+      background: var(--color-slate-50);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid var(--color-slate-100);
+    }
+
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .company-col {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .company-grid .company-col:first-child {
+      border-right: 1px solid var(--color-slate-200);
+    }
+
+    .company-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .company-item i {
+      color: var(--color-indigo-600);
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+      width: 24px;
+      height: 24px;
+    }
+
+    .company-item .item-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-slate-400);
+      margin-bottom: 0.25rem;
+    }
+
+    .company-item .item-value {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-slate-800);
+    }
+
+    .company-item .item-value-sm {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-slate-800);
+      line-height: 1.7;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-indigo-600);
+      transition: color 0.3s ease;
+    }
+
+    .map-link:hover {
+      color: var(--color-indigo-800);
+    }
+
+    .map-link i {
+      width: 14px;
+      height: 14px;
+      color: inherit;
+      margin-top: 0;
+    }
+
+    .contact-notice {
+      max-width: 56rem;
+      margin: 4rem auto 0;
+      text-align: center;
+      padding: 2.5rem;
+      border: 1px solid var(--color-indigo-100);
+      border-radius: 1.5rem;
+      background: rgba(238, 242, 255, 0.3);
+    }
+
+    .contact-notice h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .contact-notice p {
+      color: var(--color-slate-600);
+      line-height: 1.8;
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      background: var(--color-slate-900);
+      color: #fff;
+      padding: 3rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-logo-icon {
+      width: 2rem;
+      height: 2rem;
+      background: var(--color-indigo-600);
+      border-radius: 0.375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-icon span {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .footer-logo-text {
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.875rem;
+      color: var(--color-slate-400);
+      transition: color 0.3s ease;
+    }
+
+    .footer-nav a:hover {
+      color: #fff;
+    }
+
+    .footer-copyright {
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-slate-800);
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--color-slate-500);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== Scroll Animations ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+    .fade-up-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: block;
+      }
+
+      .hero {
+        padding-top: 6rem;
+        min-height: auto;
+        padding-bottom: 4rem;
+      }
+
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons a {
+        text-align: center;
+        justify-content: center;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .about-image-accent {
+        display: none;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .company-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .company-grid .company-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--color-slate-200);
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .section-header h2 {
+        font-size: 1.75rem;
+      }
+
+      .contact-notice br {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.875rem;
+      }
+
+      .about-heading h2 {
+        font-size: 1.5rem;
+      }
+
+      .about-subheading {
+        font-size: 1.125rem;
+      }
+
+      .service-card {
+        padding: 1.75rem;
+      }
+
+      .service-card h3 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#hero" class="logo" aria-label="STRIA Inc. トップへ">
+          <div class="logo-icon"><span>S</span></div>
+          <span class="logo-text">STRIA Inc.</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="メインナビゲーション">
+          <a href="#hero">TOP</a>
+          <a href="#about">ABOUT</a>
+          <a href="#service">SERVICE</a>
+          <a href="#company">COMPANY</a>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="メニューを開く" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <a href="#hero" class="mobile-nav-link">TOP</a>
+    <a href="#about" class="mobile-nav-link">ABOUT</a>
+    <a href="#service" class="mobile-nav-link">SERVICE</a>
+    <a href="#company" class="mobile-nav-link">COMPANY</a>
+  </div>
+
+  <main>
+    <!-- ===== Hero Section ===== -->
+    <section class="hero" id="hero">
+      <!-- Background decorations -->
+      <div class="hero-bg-pattern">
+        <svg width="100%" height="100%" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M400 0L0 400M400 100L100 400M400 200L200 400" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </div>
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+      <div class="hero-shape hero-shape-3"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge fade-up">EC Success Partner</span>
+          <h1 class="fade-up fade-up-delay-1">
+            ECの未来を、<br />
+            <span class="gradient-text">共に創り上げる。</span>
+          </h1>
+          <p class="hero-description fade-up fade-up-delay-2">
+            STRIA株式会社は、EC物販の実績と専門知識を活かし、事業者の成長を最大化するコンサルティングを提供します。流通の最適化からブランド構築まで、あなたのビジネスを次のステージへ。
+          </p>
+          <div class="hero-buttons fade-up fade-up-delay-3">
+            <a href="#service" class="btn-primary">
+              事業内容を見る
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#about" class="btn-secondary">
+              私たちについて
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About Section ===== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrapper fade-up">
+            <div class="about-image">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
+                alt="ECコンサルティングのイメージ"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-image-accent"></div>
+          </div>
+          <div>
+            <div class="about-heading fade-up">
+              <span class="line"></span>
+              <h2>STRIAの使命</h2>
+            </div>
+            <h3 class="about-subheading fade-up fade-up-delay-1">
+              「モノ」と「コト」が最適に届く、<br />心地よい商流をデザインする。
+            </h3>
+            <p class="about-text fade-up fade-up-delay-2">
+              インターネットを通じて世界が繋がる現代。ECサイトは単なる販売チャネルではなく、ブランドと顧客が出会う「体験の場」です。<br /><br />
+              STRIA（ストリア）は、自社での物販事業を通じた「現場の知恵」と、データに基づく「戦略的な視点」を融合させ、クライアント様の持続可能な成長を支援します。
+            </p>
+            <div class="about-features fade-up fade-up-delay-3">
+              <div class="about-feature indigo">
+                <div class="feature-title">実務に基づいた提案</div>
+                <div class="feature-desc">現場を知るからこそできる、実現可能な改善策。</div>
+              </div>
+              <div class="about-feature emerald">
+                <div class="feature-title">変化への迅速な対応</div>
+                <div class="feature-desc">目まぐるしく変わるEC市場のトレンドをキャッチ。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Service Section ===== -->
+    <section class="service" id="service">
+      <div class="container">
+        <div class="section-header fade-up">
+          <p class="section-label">Our Services</p>
+          <h2>事業を加速させる2つの柱</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="service-grid">
+          <!-- Service 1: EC物販事業 -->
+          <div class="service-card fade-up">
+            <div class="service-card-icon indigo">
+              <i data-lucide="shopping-bag"></i>
+            </div>
+            <h3>EC物販事業</h3>
+            <p>
+              国内外の主要プラットフォームにて、厳選した商品の販売・流通を行っています。市場ニーズを敏感に察知し、品質管理から顧客対応まで、一貫した価値提供を追求。単なる販売に留まらず、商品の価値を届けるマーケティングを実践しています。
+            </p>
+            <ul class="service-list indigo">
+              <li>
+                <i data-lucide="chevron-right"></i>
+                グローバル市場への展開
+              </li>
+              <li>
+                <i data-lucide="chevron-right"></i>
+                ブランド価値の最大化
+              </li>
+              <li>
+                <i data-lucide="chevron-right"></i>
+                効率的な物流オペレーション
+              </li>
+            </ul>
+          </div>
+
+          <!-- Service 2: ECコンサルティング事業 -->
+          <div class="service-card fade-up fade-up-delay-1">
+            <div class="service-card-icon emerald">
+              <i data-lucide="trending-up"></i>
+            </div>
+            <h3>ECコンサルティング事業</h3>
+            <p>
+              ECサイトの立ち上げから運用改善、売上拡大までをトータルでサポート。現場で培ったノウハウを元に、競合分析、SEO対策、広告運用、オペレーション効率化など、クライアント様の課題に合わせた最適な解決策を提案します。
+            </p>
+            <ul class="service-list emerald">
+              <li>
+                <i data-lucide="chevron-right"></i>
+                戦略的な売上改善プラン
+              </li>
+              <li>
+                <i data-lucide="chevron-right"></i>
+                運営コストの最適化
+              </li>
+              <li>
+                <i data-lucide="chevron-right"></i>
+                データ分析に基づくPDCA
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Company Section ===== -->
+    <section class="company" id="company">
+      <div class="container">
+        <h2 class="fade-up">会社概要</h2>
+
+        <div class="company-card fade-up fade-up-delay-1">
+          <div class="company-grid">
+            <div class="company-col">
+              <div class="company-item">
+                <i data-lucide="building-2"></i>
+                <div>
+                  <div class="item-label">法人名</div>
+                  <div class="item-value">STRIA株式会社</div>
+                </div>
+              </div>
+              <div class="company-item">
+                <i data-lucide="user"></i>
+                <div>
+                  <div class="item-label">代表者</div>
+                  <div class="item-value">代表取締役　平野 愛里</div>
+                </div>
+              </div>
+            </div>
+            <div class="company-col">
+              <div class="company-item">
+                <i data-lucide="map-pin"></i>
+                <div>
+                  <div class="item-label">所在地</div>
+                  <div class="item-value-sm">
+                    神奈川県川崎市高津区溝口一丁目9番7号<br />長谷川ビル5F
+                  </div>
+                  <a
+                    href="https://maps.google.com/?q=神奈川県川崎市高津区溝口一丁目9番7号長谷川ビル5F"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="map-link"
+                  >
+                    Google Maps で見る
+                    <i data-lucide="external-link"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-notice fade-up fade-up-delay-2">
+          <h3>お問い合わせについて</h3>
+          <p>
+            弊社へのご相談、案件のご依頼につきましては、<br />
+            各プラットフォームの公式窓口または担当者まで直接ご連絡ください。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><span>S</span></div>
+          <span class="footer-logo-text">STRIA Inc.</span>
+        </div>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="#hero">TOP</a>
+          <a href="#about">ABOUT</a>
+          <a href="#service">SERVICE</a>
+          <a href="#company">COMPANY</a>
+        </nav>
+      </div>
+      <div class="footer-copyright">
+        &copy; <span id="current-year"></span> STRIA Inc. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Set current year
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // --- Header scroll effect ---
+      var header = document.getElementById('site-header');
+      function handleScroll() {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // --- Mobile menu ---
+      var mobileToggle = document.getElementById('mobile-menu-toggle');
+      var mobileOverlay = document.getElementById('mobile-nav-overlay');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      var isMenuOpen = false;
+
+      function toggleMobileMenu() {
+        isMenuOpen = !isMenuOpen;
+        mobileOverlay.classList.toggle('open', isMenuOpen);
+        mobileToggle.setAttribute('aria-expanded', isMenuOpen);
+
+        // Switch icon
+        var iconEl = mobileToggle.querySelector('i');
+        if (isMenuOpen) {
+          iconEl.setAttribute('data-lucide', 'x');
+        } else {
+          iconEl.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+      }
+
+      mobileToggle.addEventListener('click', toggleMobileMenu);
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (isMenuOpen) {
+            toggleMobileMenu();
+          }
+        });
+      });
+
+      // --- Smooth scroll for anchor links ---
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetId = this.getAttribute('href').substring(1);
+          var target = document.getElementById(targetId);
+          if (target) {
+            var offset = 80;
+            var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // --- Scroll-triggered fade-up animations ---
+      var fadeElements = document.querySelectorAll('.fade-up');
+
+      function checkFadeElements() {
+        var windowHeight = window.innerHeight;
+        fadeElements.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < windowHeight * 0.88) {
+            el.classList.add('visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', checkFadeElements, { passive: true });
+      window.addEventListener('resize', checkFadeElements, { passive: true });
+      // Initial check
+      checkFadeElements();
+    });
+  </script>
+
+</body>
+</html>
